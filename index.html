@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
 <style>
-:root{color-scheme:dark;--wine:#2a0812;--wine2:#5a1426;--red:#8e1b2c;--gold:#d9b46a;--gold2:#f3dca0;--cream:#f6ecd8;--ink:#3a1a12;--sw:min(92vw,calc((100dvh - 150px)*.66),460px)}
+:root{color-scheme:dark;--wine:#2a0812;--wine2:#5a1426;--red:#8e1b2c;--gold:#d9b46a;--gold2:#f3dca0;--cream:#f6ecd8;--ink:#3a1a12;--sw:min(92vw,calc((100dvh - 150px)*.707),480px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#5a1426,#2a0812 55%,#12030a);color:var(--cream);font:500 18px/1.4 "Cormorant Garamond",Georgia,serif}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -22,10 +22,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 #top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:10px;align-items:baseline;padding:calc(12px + env(safe-area-inset-top)) 16px 6px;font-size:15px;letter-spacing:.5px}
 #top b{font-weight:700;color:var(--gold2)}
 #sub{opacity:.6;font-style:italic}
-#bk{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding-top:calc(44px + env(safe-area-inset-top));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-#bk::-webkit-scrollbar{display:none}
-.pg{flex:0 0 100%;width:100vw;scroll-snap-align:center;display:grid;place-items:center;perspective:1300px}
-.sh{position:relative;width:var(--sw);aspect-ratio:.66;border-radius:6px 14px 14px 6px;overflow:hidden;box-shadow:0 24px 50px #0009,inset 8px 0 14px -8px #0008;transform-origin:center;will-change:transform}
+#bk{position:fixed;left:0;right:0;top:calc(44px + env(safe-area-inset-top));bottom:calc(64px + env(safe-area-inset-bottom));perspective:2200px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pg{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;visibility:hidden;transform-style:preserve-3d}
+.pg.vis{visibility:visible}.pg.cur{pointer-events:auto}
+.sh{transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sh>.shade{position:absolute;inset:0;pointer-events:none;z-index:50;opacity:0;background:linear-gradient(90deg,#0000 0%,#0006 100%)}
+.pg.under .sh>.shade{background:linear-gradient(90deg,#000a,#0000 60%)}
+.cv{background:#fff}.cv img{object-fit:cover}
+img{-webkit-user-drag:none}
+.sh{position:relative;margin:auto;width:var(--sw);aspect-ratio:.707;border-radius:6px 14px 14px 6px;overflow:hidden;box-shadow:0 24px 50px #0009,inset 8px 0 14px -8px #0008;transform-origin:0 50%;will-change:transform}
 .sh::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0003,transparent 6%,transparent 94%,#0002);mix-blend-mode:multiply}
 .tt{position:absolute;left:0;right:0;top:5%;text-align:center;font-size:calc(var(--sw)*.105);line-height:1.1;z-index:2;text-shadow:0 2px 6px #0006}
 .hint{font-size:calc(var(--sw)*.04);font-style:italic;opacity:.85}
@@ -61,6 +66,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="d">Nosso Natal · 2026</div><div class="hint">deslize para abrir →</div>
 </div></section>
 
+<section class="pg" data-s="All I Want for Christmas Is You"><div class="sh cv"><img class="ph" src="c01.jpg" alt="Capa do book de Natal" decoding="async"></div></section>
+
 <!-- 2 relógio -->
 <style>
 .clk{background:linear-gradient(#24305c,#7a4a6e 45%,#f0a27a 80%,#f7c98e)}
@@ -81,6 +88,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <svg class="sk" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 40V22h12v-8h10v12h8V10h14v16h10V18h12v-6h8v14h14V8h12v18h10V16h14v10h10V12h12v14h10V20h14v20z" fill="#3a1630"/></svg>
   <button class="pol" data-z="f12.jpg" data-c="Lá no comecinho de tudo."><span class="pin"></span><img class="ph" src="f12.jpg" alt="Foto antiga dos dois"><span>onde tudo começou</span></button>
 </div></section>
+
+<section class="pg" data-s="Mais dias como esses"><div class="sh cv"><img class="ph" src="c02.jpg" alt="Se eu pudesse mandar um presente pelo correio" decoding="async"></div></section>
 
 <!-- 3 lua -->
 <style>
@@ -108,6 +117,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="ok">guardado para sempre aqui dentro</div>
 </div></section>
 
+<section class="pg" data-s="Momentos na árvore"><div class="sh cv"><img class="ph" src="c03.jpg" alt="Momentos que eu penduraria na árvore" decoding="async"></div></section>
+
 <!-- 4 mural -->
 <style>
 .mural{background:radial-gradient(ellipse at 50% 50%,#f6e6d4,#d9bfa4)}
@@ -126,29 +137,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="rose">toque numa foto para ver maior</div>
 </div></section>
 
-<!-- 5 carta -->
-<style>
-.ltr{background:radial-gradient(ellipse at 50% 40%,#7a1a2c,#3a0812)}
-.ltr .env{position:absolute;left:10%;right:10%;top:34%;aspect-ratio:1.45;background:#f1e2c4;border-radius:4px;box-shadow:0 12px 24px #0008}
-.ltr .fl{position:absolute;left:0;right:0;top:0;height:62%;background:#e6d3ae;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:2}
-.ltr .env::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.5%,#d8c39a 50%,transparent 50.5%),linear-gradient(to top left,transparent 49.5%,#d8c39a 50%,transparent 50.5%)}
-.ltr .seal{position:absolute;left:50%;top:46%;width:24%;aspect-ratio:1;margin-left:-12%;z-index:3;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#d8454f,#8e1b2c 60%,#5a0d18);box-shadow:0 4px 8px #0007,inset 0 0 0 4px #a82a38;color:#f6c9c9;font:400 calc(var(--sw)*.07) "Great Vibes",cursive;transition:.5s}
-.ltr.op .seal{transform:scale(1.6);opacity:0;pointer-events:none}
-.ltr.op .fl{transform:rotateX(180deg)}
-.ltr .lt{position:absolute;inset:7% 7%;background:#fffaf0;color:var(--ink);border-radius:4px;padding:8% 8%;box-shadow:0 10px 30px #000a;transform:translateY(40%) scale(.6);opacity:0;transition:.8s .3s;z-index:4;overflow:auto;font-size:calc(var(--sw)*.05);line-height:1.5}
-.ltr.op .lt{transform:none;opacity:1}
-.ltr .lt h3{margin:0 0 6%;font:400 calc(var(--sw)*.09) "Great Vibes",cursive;color:#8e1b2c;text-align:center}
-.ltr .lt p{margin:0 0 4%}
-.ltr .lt .sg{text-align:right;font:400 calc(var(--sw)*.07) "Great Vibes",cursive;color:#8e1b2c}
-.ltr .hint{position:absolute;bottom:14%;left:0;right:0;text-align:center;color:var(--gold2)}
-</style>
-<section class="pg" data-s="Uma carta pra você"><div class="sh ltr" id="ltr">
-  <div class="tt sc" style="color:var(--gold2)">Uma carta pra você</div>
-  <div class="env"><div class="fl"></div></div>
-  <button class="seal" id="seal" aria-label="Abrir a carta">S&amp;J</button>
-  <div class="hint">toque no selo para abrir</div>
-  <div class="lt"><h3>Meu amor,</h3><p>Fiz tudo isso com muito carinho, pensando em você e em nós. Espero que goste de cada detalhe e que esse seja mais um Natal especial para guardarmos na memória.</p><p>Sou muito feliz por ter você comigo e espero que a gente ainda viva muitas coisas lindas juntos.</p><p>Feliz Natal, meu amor! Te amo muito! ❤️</p><div class="sg">Seu meu bem</div></div>
-</div></section>
+<section class="pg" data-s="Lado a lado, sempre"><div class="sh cv"><img class="ph" src="c04.jpg" alt="Lado a lado, sempre" decoding="async"></div></section>
 
 <!-- 6 música -->
 <style>
@@ -177,6 +166,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="bar"><span id="t0">0:00</span><i><u id="pb"></u></i><span>4:01</span></div>
   <button class="pl" id="play" aria-label="Tocar">▶</button>
 </div></section>
+
+<section class="pg" data-s="Do you wanna build a snowman?"><div class="sh cv"><img class="ph" src="c05.jpg" alt="Boneco de neve com fotos" decoding="async"></div></section>
 
 <!-- 7 árvore -->
 <style>
@@ -207,6 +198,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="hint">toque nos presentes</div>
 </div></section>
 
+<section class="pg" data-s="Presentes favoritos"><div class="sh cv"><img class="ph" src="c06.jpg" alt="Meus presentes favoritos do ano" decoding="async"></div></section>
+
 <!-- 8 bola -->
 <style>
 .orn{background:radial-gradient(ellipse at 50% 30%,#2a3a6a,#141c3a 70%,#0a0f24)}
@@ -228,6 +221,10 @@ button{font:inherit;color:inherit;cursor:pointer}
   <button class="sw" id="ball" aria-label="Bola de Natal"><span class="str"></span><span class="cap"></span><span class="ball"><img class="ph" src="f10.jpg" alt="José beijando a Sarah no rosto"></span></button>
   <div class="tx"><b>O nosso Natal</b><p>O melhor presente debaixo da árvore sempre vai ser você.</p></div>
 </div></section>
+
+<section class="pg" data-s="Meu melhor presente"><div class="sh cv"><img class="ph" src="c07.jpg" alt="Querido José" decoding="async"></div></section>
+
+<section class="pg" data-s="Casal bonzinho"><div class="sh cv"><img class="ph" src="c08.jpg" alt="Esse casal foi muito bonzinho esse ano" decoding="async"></div></section>
 
 <!-- 9 contrato -->
 <style>
@@ -268,6 +265,32 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="tx">Nem toda foto sai perfeita… mas todas são nossas.</div>
 </div></section>
 
+<section class="pg" data-s="O Grinch roubou o Natal"><div class="sh cv"><img class="ph" src="c09.jpg" alt="O Grinch roubou o Natal, mas você roubou meu coração" decoding="async"></div></section>
+
+<!-- 5 carta -->
+<style>
+.ltr{background:radial-gradient(ellipse at 50% 40%,#7a1a2c,#3a0812)}
+.ltr .env{position:absolute;left:10%;right:10%;top:34%;aspect-ratio:1.45;background:#f1e2c4;border-radius:4px;box-shadow:0 12px 24px #0008}
+.ltr .fl{position:absolute;left:0;right:0;top:0;height:62%;background:#e6d3ae;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:2}
+.ltr .env::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.5%,#d8c39a 50%,transparent 50.5%),linear-gradient(to top left,transparent 49.5%,#d8c39a 50%,transparent 50.5%)}
+.ltr .seal{position:absolute;left:50%;top:46%;width:24%;aspect-ratio:1;margin-left:-12%;z-index:3;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#d8454f,#8e1b2c 60%,#5a0d18);box-shadow:0 4px 8px #0007,inset 0 0 0 4px #a82a38;color:#f6c9c9;font:400 calc(var(--sw)*.07) "Great Vibes",cursive;transition:.5s}
+.ltr.op .seal{transform:scale(1.6);opacity:0;pointer-events:none}
+.ltr.op .fl{transform:rotateX(180deg)}
+.ltr .lt{position:absolute;inset:5% 5%;background:#fffaf0;color:var(--ink);border-radius:4px;padding:8% 8%;box-shadow:0 10px 30px #000a;transform:translateY(40%) scale(.6);opacity:0;transition:.8s .3s;z-index:4;overflow:auto;font-size:calc(var(--sw)*.04);line-height:1.45;overscroll-behavior:contain;touch-action:pan-y}
+.ltr.op .lt{transform:none;opacity:1}
+.ltr .lt h3{margin:0 0 6%;font:400 calc(var(--sw)*.09) "Great Vibes",cursive;color:#8e1b2c;text-align:center}
+.ltr .lt p{margin:0 0 4%}
+.ltr .lt .sg{text-align:right;line-height:1.15;font:400 calc(var(--sw)*.065) "Great Vibes",cursive;color:#8e1b2c}
+.ltr .hint{position:absolute;bottom:14%;left:0;right:0;text-align:center;color:var(--gold2)}
+</style>
+<section class="pg" data-s="Uma carta pra você"><div class="sh ltr" id="ltr">
+  <div class="tt sc" style="color:var(--gold2)">Uma carta pra você</div>
+  <div class="env"><div class="fl"></div></div>
+  <button class="seal" id="seal" aria-label="Abrir a carta">S&amp;J</button>
+  <div class="hint">toque no selo para abrir</div>
+  <div class="lt"><h3>Meu amor,</h3><p>Este Natal é especial, porque eu tenho você ao meu lado. Fiz este book para guardar um pouquinho de tudo o que a gente viveu: as risadas, os passeios, todos os nossos momentos que passamos juntos. Obrigada por estar ao meu lado, por seu meu companheiro em tudo, meu Porto Seguro.</p><p>Você chegou na minha vida der repente e foi ocupando cada pedacinho. Hoje eu penso em vc quando acordo e durmo pensando em vc, fico ansiosa o dia todo pra uma perguntinha so “vamos lê ?”. Eu amo muito você e tudo em vc seu cabelo com os cachinhos que cada vez q volta do barbeiro vem menor, amo seu narigão lkkkk o seu jeito palestrinha de ser, até mesmo como vc consegue esquecer tudo.</p><p>Cada foto é uma lembrança nossa que guardo com carinho. Obrigada por me amar do jeito difícil que sou e por estar comigo eu tenho muito orgulho de você e de nós. Que esse seja só mais um de muitos outros natais que vamos passar juntinhos! Você é, e sempre vai ser, o meu melhor presente.</p><p>Feliz Natal, meu amor. Eu te amo infinitamente.</p><div class="sg">Para sempre sua,<br>Meu Bem ❤️</div></div>
+</div></section>
+
 <!-- 11 final -->
 <style>
 .fin{background:linear-gradient(#3a4a8a,#b06a8a 40%,#f2a07a 70%,#f8d29a)}
@@ -304,15 +327,38 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script>
 {
 const $=id=>document.getElementById(id);
-const bk=$('bk'),pgs=[...document.querySelectorAll('.pg')],N=pgs.length;
-let cur=0;
-const go=i=>{i=Math.max(0,Math.min(N-1,i));bk.scrollTo({left:i*bk.clientWidth,behavior:'smooth'})};
-function upd(){const W=bk.clientWidth,x=bk.scrollLeft;pgs.forEach((p,i)=>{const o=(i*W-x)/W,a=Math.min(1,Math.abs(o));const s=p.firstElementChild;s.style.transform=`rotateY(${(-o*38).toFixed(2)}deg) scale(${(1-a*.12).toFixed(3)})`;s.style.opacity=(1-a*.55).toFixed(2)});
- const c=Math.round(x/W);if(c!==cur||!$('num').textContent){cur=c;$('num').textContent=`${c+1} de ${N}`;$('sub').textContent='· '+(pgs[c]?.dataset.s||'');$('prev').disabled=c===0;$('next').disabled=c===N-1}}
-bk.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',()=>{bk.scrollLeft=cur*bk.clientWidth;upd()});
+const bk=$('bk'),pgs=[...document.querySelectorAll('.pg')],N=pgs.length,SH=pgs.map(p=>p.firstElementChild);
+SH.forEach(s=>{const d=document.createElement('div');d.className='shade';s.appendChild(d)});
+let cur=0,busy=false;
+const setA=(i,a)=>{const s=SH[i];s.style.transform=`rotateY(${a}deg)`;s.lastChild.style.opacity=Math.min(1,Math.abs(a)/120).toFixed(2)};
+function layout(){pgs.forEach((p,i)=>{p.classList.toggle('cur',i===cur);p.classList.toggle('vis',i===cur||i===cur+1);p.classList.remove('under');p.style.zIndex=i>=cur?N-i:0;SH[i].style.transition='';setA(i,i<cur?-180:0)});
+ $('num').textContent=`${cur+1} de ${N}`;$('sub').textContent='· '+(pgs[cur].dataset.s||'');$('prev').disabled=cur===0;$('next').disabled=cur===N-1}
+const DUR=750;
+function anim(i,from,to,ms,done){const s=SH[i],t0=performance.now();busy=true;(function f(n){let k=Math.min(1,(n-t0)/ms);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;setA(i,from+(to-from)*k);if(k<1)requestAnimationFrame(f);else{busy=false;done&&done()}})(t0)}
+function prep(dir){/* dir 1: turn cur forward; -1: bring cur-1 back */
+ if(dir>0){pgs[cur+1].classList.add('vis','under');return cur}
+ const i=cur-1;pgs[i].classList.add('vis');pgs[i].style.zIndex=N+1;pgs[cur].classList.add('under');return i}
+const go=(i,ang)=>{if(busy)return;i=Math.max(0,Math.min(N-1,i));if(i===cur)return;
+ if(Math.abs(i-cur)>1){cur=i;layout();return}
+ const dir=i>cur?1:-1,p=prep(dir);const from=ang??(dir>0?0:-180),to=dir>0?-180:0;
+ anim(p,from,to,DUR*Math.abs(to-from)/180,()=>{cur=i;layout()})};
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('home').onclick=()=>go(0);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);if(e.key==='Escape')$('lb').classList.remove('on')});
-upd();
+/* arrastar para virar */
+let st=null,drag=null,blockClick=false;
+bk.addEventListener('pointerdown',e=>{if(busy||e.target.closest('.md,canvas,.lt'))return;st={x:e.clientX,y:e.clientY,id:e.pointerId};drag=null});
+bk.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
+ if(!drag){if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy))return;const dir=dx<0?1:-1;if((dir>0&&cur>=N-1)||(dir<0&&cur<=0)){st=null;return}
+  drag={dir,i:prep(dir),a:dir>0?0:-180};try{bk.setPointerCapture(st.id)}catch(_){}}
+ const w=SH[cur].offsetWidth||300;let a=drag.dir>0?Math.max(-180,Math.min(0,dx/w*180)):Math.max(-180,Math.min(0,-180+dx/w*180));drag.a=a;setA(drag.i,a)});
+const end=e=>{if(!st)return;st=null;if(!drag)return;const d=drag;drag=null;blockClick=true;setTimeout(()=>blockClick=false,50);
+ const done=d.dir>0?d.a<-60:d.a>-120;
+ if(done){const tgt=cur+d.dir;anim(d.i,d.a,d.dir>0?-180:0,DUR*.6,()=>{cur=tgt;layout()})}
+ else anim(d.i,d.a,d.dir>0?0:-180,DUR*.4,layout)};
+bk.addEventListener('pointerup',end);bk.addEventListener('pointercancel',end);
+bk.addEventListener('click',e=>{if(blockClick){e.stopPropagation();e.preventDefault()}},true);
+addEventListener('resize',layout);
+layout();
 
 /* lightbox */
 const lb=$('lb');const show=b=>{lb.querySelector('img').src=b.dataset.z;$('lbc').textContent=b.dataset.c||'';lb.classList.add('on')};
