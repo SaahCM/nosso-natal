@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sarah &amp; José — Nosso Natal</title>
+<meta name="claude:search" content="Álbum digital de Natal de um casal, em formato de livro que se folheia deslizando para o lado. Cada página tem uma interação: um relógio que conta o tempo juntos, um medalhão para puxar, um mural de fotos em coração, uma carta com selo de cera, um disco girando, presentes que abrem fotos, uma bola de Natal, um contrato de amor para assinar com o dedo e um balão no final. Visual em vinho, dourado e creme, com neve caindo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+<style>
+:root{color-scheme:dark;--wine:#2a0812;--wine2:#5a1426;--red:#8e1b2c;--gold:#d9b46a;--gold2:#f3dca0;--cream:#f6ecd8;--ink:#3a1a12;--sw:min(92vw,calc((100dvh - 150px)*.66),460px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#5a1426,#2a0812 55%,#12030a);color:var(--cream);font:500 18px/1.4 "Cormorant Garamond",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.sc{font-family:"Great Vibes",cursive;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:10px;align-items:baseline;padding:calc(12px + env(safe-area-inset-top)) 16px 6px;font-size:15px;letter-spacing:.5px}
+#top b{font-weight:700;color:var(--gold2)}
+#sub{opacity:.6;font-style:italic}
+#bk{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding-top:calc(44px + env(safe-area-inset-top));padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+#bk::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;width:100vw;scroll-snap-align:center;display:grid;place-items:center;perspective:1300px}
+.sh{position:relative;width:var(--sw);aspect-ratio:.66;border-radius:6px 14px 14px 6px;overflow:hidden;box-shadow:0 24px 50px #0009,inset 8px 0 14px -8px #0008;transform-origin:center;will-change:transform}
+.sh::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0003,transparent 6%,transparent 94%,#0002);mix-blend-mode:multiply}
+.tt{position:absolute;left:0;right:0;top:5%;text-align:center;font-size:calc(var(--sw)*.105);line-height:1.1;z-index:2;text-shadow:0 2px 6px #0006}
+.hint{font-size:calc(var(--sw)*.04);font-style:italic;opacity:.85}
+#bot{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:22px;padding:8px 16px calc(12px + env(safe-area-inset-bottom))}
+#bot button{width:48px;height:44px;border:1px solid #d9b46a66;background:#0003;border-radius:22px;font-size:20px;color:var(--gold2)}
+#bot button:disabled{opacity:.3}
+#num{font-size:16px;min-width:70px;text-align:center}
+#sn{position:fixed;inset:0;pointer-events:none;z-index:4}
+.ph{display:block;width:100%;height:100%;object-fit:cover}
+.pol{position:absolute;background:#fffdf7;padding:5% 5% 16%;box-shadow:0 6px 14px #0006;border:0;cursor:zoom-in}
+.pol span{position:absolute;left:0;right:0;bottom:3%;text-align:center;color:#5a3a2a;font:400 calc(var(--sw)*.05) "Great Vibes",cursive}
+.pin{position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#b3122a);box-shadow:0 2px 3px #0007}
+</style>
+<div id="top"><b>Sarah &amp; José</b><span id="sub"></span></div>
+<canvas id="sn"></canvas>
+<main id="bk">
+
+<!-- 1 capa -->
+<style>
+.cover{background:radial-gradient(ellipse at 50% 20%,#a3263b,#5a0f1e 70%,#3a0812);text-align:center}
+.cover .fr{position:absolute;inset:4%;border:2px solid var(--gold);outline:1px solid #d9b46a66;outline-offset:5px;border-radius:4px}
+.cover .k{position:absolute;top:10%;left:0;right:0;color:var(--gold2);font-size:calc(var(--sw)*.04);letter-spacing:3px}
+.cover h1{position:absolute;top:14%;left:0;right:0;margin:0;font-size:calc(var(--sw)*.17);color:var(--gold2);text-shadow:0 3px 10px #0008}
+.cover .arch{position:absolute;left:22%;right:22%;top:36%;height:44%;border-radius:50% 50% 6px 6px/32% 32% 6px 6px;overflow:hidden;border:4px solid var(--gold);box-shadow:0 8px 20px #0008}
+.cover .arch img{object-position:50% 45%}
+.cover .d{position:absolute;bottom:11%;left:0;right:0;font-size:calc(var(--sw)*.06);color:var(--cream)}
+.cover .hint{position:absolute;bottom:6%;left:0;right:0;color:var(--gold2)}
+</style>
+<section class="pg" data-s="Nosso Natal"><div class="sh cover">
+  <div class="fr"></div><div class="k">★ EDIÇÃO DE NATAL ★</div>
+  <h1 class="sc">Sarah &amp; José</h1>
+  <div class="arch"><img class="ph" src="f06.jpg" alt="Sarah e José abraçados"></div>
+  <div class="d">Nosso Natal · 2026</div><div class="hint">deslize para abrir →</div>
+</div></section>
+
+<!-- 2 relógio -->
+<style>
+.clk{background:linear-gradient(#24305c,#7a4a6e 45%,#f0a27a 80%,#f7c98e)}
+.clk svg.face{position:absolute;left:50%;top:17%;width:46%;transform:translateX(-50%);filter:drop-shadow(0 6px 10px #0006)}
+.clk .pl{position:absolute;top:47%;left:50%;transform:translateX(-50%);background:linear-gradient(#e8c77e,#b88a3a);color:#3a2208;font-weight:700;letter-spacing:3px;padding:4px 14px;border-radius:3px;font-size:calc(var(--sw)*.04);white-space:nowrap}
+.clk .cn{position:absolute;top:54%;left:6%;right:6%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.clk .cn div{background:#ffffffd0;color:var(--ink);border-radius:6px;padding:6px 2px}
+.clk .cn b{display:block;font-size:calc(var(--sw)*.075);line-height:1}
+.clk .cn small{font-size:calc(var(--sw)*.034)}
+.clk .sk{position:absolute;bottom:0;left:0;width:100%}
+.clk .pol{width:34%;left:33%;bottom:5%;transform:rotate(-4deg);padding-bottom:14%}
+</style>
+<section class="pg" data-s="Juntos há"><div class="sh clk">
+  <div class="tt sc" style="color:#fff">Juntos há…</div>
+  <svg class="face" viewBox="0 0 100 100" aria-label="Relógio"><circle cx="50" cy="50" r="48" fill="#c99a45"/><circle cx="50" cy="50" r="43" fill="#fbf3df"/><g id="tk"></g><line id="hh" x1="50" y1="50" x2="50" y2="28" stroke="#3a2208" stroke-width="3.5" stroke-linecap="round"/><line id="mm" x1="50" y1="50" x2="50" y2="16" stroke="#3a2208" stroke-width="2.2" stroke-linecap="round"/><line id="ss" x1="50" y1="56" x2="50" y2="12" stroke="#b3122a" stroke-width="1"/><circle cx="50" cy="50" r="3" fill="#b3122a"/></svg>
+  <div class="pl">DESDE 09·04·2022</div>
+  <div class="cn"><div><b id="cd">0</b><small>dias</small></div><div><b id="ch">0</b><small>horas</small></div><div><b id="cm">0</b><small>min</small></div><div><b id="cs">0</b><small>seg</small></div></div>
+  <svg class="sk" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 40V22h12v-8h10v12h8V10h14v16h10V18h12v-6h8v14h14V8h12v18h10V16h14v10h10V12h12v14h10V20h14v20z" fill="#3a1630"/></svg>
+  <button class="pol" data-z="f12.jpg" data-c="Lá no comecinho de tudo."><span class="pin"></span><img class="ph" src="f12.jpg" alt="Foto antiga dos dois"><span>onde tudo começou</span></button>
+</div></section>
+
+<!-- 3 lua -->
+<style>
+.moon{background:radial-gradient(ellipse at 50% 0%,#1d2b55,#0a1028 60%,#05081a)}
+.moon .ph5{position:absolute;top:16%;left:0;right:0;display:flex;justify-content:center;gap:4%}
+.moon .ph5 i{width:7%;aspect-ratio:1;border-radius:50%;background:#e9e2c8;box-shadow:inset var(--s) 0 0 #0a1028}
+.moon .mn{position:absolute;top:24%;left:30%;width:40%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#e4dcb8 60%,#c9bf98);box-shadow:0 0 40px #fff6c880}
+.moon .mn::before,.moon .mn::after{content:"";position:absolute;border-radius:50%;background:#d6cca4}
+.moon .mn::before{width:18%;height:18%;left:55%;top:30%}.moon .mn::after{width:12%;height:12%;left:30%;top:60%}
+.moon .ch{position:absolute;left:50%;top:60%;width:2px;margin-left:-1px;height:calc(8% + var(--pull,0px));background:repeating-linear-gradient(#e8c77e 0 4px,#8a6420 4px 6px)}
+.moon .md{position:absolute;left:50%;top:calc(67% + var(--pull,0px));width:34%;aspect-ratio:1;margin-left:-17%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe7a8,#c99a45 55%,#7a5418);border:3px solid #f3dca0;box-shadow:0 8px 18px #0008;touch-action:none;cursor:grab;display:grid;place-items:center;overflow:hidden;padding:0}
+.moon .md svg{width:46%;transition:opacity .4s}
+.moon .md img{position:absolute;inset:6%;width:88%;height:88%;border-radius:50%;object-fit:cover;object-position:50% 30%;opacity:0;transform:scale(.6);transition:.6s}
+.moon .md.op img{opacity:1;transform:none}.moon .md.op svg{opacity:0}
+.moon .cap{position:absolute;right:8%;top:66%;color:#fff;font-size:calc(var(--sw)*.07);transform:rotate(-8deg);text-align:center;line-height:1}
+.moon .ok{position:absolute;bottom:4%;left:0;right:0;text-align:center;color:var(--gold2);font-size:calc(var(--sw)*.05);opacity:0;transition:opacity .6s}
+.moon.done .ok{opacity:1}.moon.done .cap{opacity:0}
+</style>
+<section class="pg" data-s="O céu daquela noite"><div class="sh moon" id="moon">
+  <div class="tt sc" style="color:#fff;top:4%">O céu daquela noite</div>
+  <div class="ph5"><i style="--s:10px"></i><i style="--s:6px"></i><i style="--s:3px"></i><i style="--s:0px"></i><i style="--s:-3px"></i><i style="--s:-6px"></i><i style="--s:-10px"></i></div>
+  <div class="mn"></div><div class="ch"></div>
+  <button class="md" id="med" aria-label="Puxar o medalhão"><svg viewBox="0 0 24 22"><path d="M12 21 2.5 11.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 9.5 7.5z" fill="none" stroke="#5a3a08" stroke-width="1.6"/></svg><img src="f01.jpg" alt="Sarah e José"></button>
+  <div class="cap sc">puxe o<br>medalhão! ↙</div>
+  <div class="ok">guardado para sempre aqui dentro</div>
+</div></section>
+
+<!-- 4 mural -->
+<style>
+.mural{background:radial-gradient(ellipse at 50% 50%,#f6e6d4,#d9bfa4)}
+.mural .tt{color:#7a1a2a;text-shadow:none}
+.mural svg.hz{position:absolute;left:4%;top:16%;width:92%}
+.mural .pol{width:36%}
+.mural .rose{position:absolute;bottom:4%;left:0;right:0;text-align:center;color:#7a1a2a;font-size:calc(var(--sw)*.045);font-style:italic}
+</style>
+<section class="pg" data-s="Guardados no coração"><div class="sh mural">
+  <div class="tt sc">Guardados no coração</div>
+  <svg class="hz" viewBox="0 0 100 92"><path d="M50 90 7 47A23 23 0 0 1 50 14a23 23 0 0 1 43 33z" fill="#fff8f2" stroke="#e0a9a9" stroke-width="1.5" stroke-dasharray="2 2"/><path d="M50 84 12 46A19 19 0 0 1 50 19a19 19 0 0 1 38 27z" fill="#f8d9d9"/></svg>
+  <button class="pol" data-z="f04.jpg" data-c="O dia em que cantamos juntos até perder a voz." style="left:6%;top:20%;transform:rotate(-9deg)"><span class="pin"></span><img class="ph" src="f04.jpg" alt="No show"><span>nosso show</span></button>
+  <button class="pol" data-z="f05.jpg" data-c="Nosso programa favorito: cinema, pipoca e você." style="right:6%;top:19%;transform:rotate(7deg)"><span class="pin"></span><img class="ph" src="f05.jpg" alt="No cinema"><span>cinema</span></button>
+  <button class="pol" data-z="f07.jpg" data-c="No nosso japonês, com o meu lugar favorito: você." style="left:10%;top:50%;transform:rotate(5deg)"><span class="pin"></span><img class="ph" src="f07.jpg" alt="Coração com as mãos"><span>❤</span></button>
+  <button class="pol" data-z="f11.jpg" data-c="O nosso Bangu de sempre." style="right:9%;top:48%;transform:rotate(-6deg)"><span class="pin"></span><img class="ph" src="f11.jpg" alt="No shopping"><span>Bangu</span></button>
+  <div class="rose">toque numa foto para ver maior</div>
+</div></section>
+
+<!-- 5 carta -->
+<style>
+.ltr{background:radial-gradient(ellipse at 50% 40%,#7a1a2c,#3a0812)}
+.ltr .env{position:absolute;left:10%;right:10%;top:34%;aspect-ratio:1.45;background:#f1e2c4;border-radius:4px;box-shadow:0 12px 24px #0008}
+.ltr .fl{position:absolute;left:0;right:0;top:0;height:62%;background:#e6d3ae;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:2}
+.ltr .env::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.5%,#d8c39a 50%,transparent 50.5%),linear-gradient(to top left,transparent 49.5%,#d8c39a 50%,transparent 50.5%)}
+.ltr .seal{position:absolute;left:50%;top:46%;width:24%;aspect-ratio:1;margin-left:-12%;z-index:3;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#d8454f,#8e1b2c 60%,#5a0d18);box-shadow:0 4px 8px #0007,inset 0 0 0 4px #a82a38;color:#f6c9c9;font:400 calc(var(--sw)*.07) "Great Vibes",cursive;transition:.5s}
+.ltr.op .seal{transform:scale(1.6);opacity:0;pointer-events:none}
+.ltr.op .fl{transform:rotateX(180deg)}
+.ltr .lt{position:absolute;inset:7% 7%;background:#fffaf0;color:var(--ink);border-radius:4px;padding:8% 8%;box-shadow:0 10px 30px #000a;transform:translateY(40%) scale(.6);opacity:0;transition:.8s .3s;z-index:4;overflow:auto;font-size:calc(var(--sw)*.05);line-height:1.5}
+.ltr.op .lt{transform:none;opacity:1}
+.ltr .lt h3{margin:0 0 6%;font:400 calc(var(--sw)*.09) "Great Vibes",cursive;color:#8e1b2c;text-align:center}
+.ltr .lt p{margin:0 0 4%}
+.ltr .lt .sg{text-align:right;font:400 calc(var(--sw)*.07) "Great Vibes",cursive;color:#8e1b2c}
+.ltr .hint{position:absolute;bottom:14%;left:0;right:0;text-align:center;color:var(--gold2)}
+</style>
+<section class="pg" data-s="Uma carta pra você"><div class="sh ltr" id="ltr">
+  <div class="tt sc" style="color:var(--gold2)">Uma carta pra você</div>
+  <div class="env"><div class="fl"></div></div>
+  <button class="seal" id="seal" aria-label="Abrir a carta">S&amp;J</button>
+  <div class="hint">toque no selo para abrir</div>
+  <div class="lt"><h3>Meu amor,</h3><p>Fiz tudo isso com muito carinho, pensando em você e em nós. Espero que goste de cada detalhe e que esse seja mais um Natal especial para guardarmos na memória.</p><p>Sou muito feliz por ter você comigo e espero que a gente ainda viva muitas coisas lindas juntos.</p><p>Feliz Natal, meu amor! Te amo muito! ❤️</p><div class="sg">Seu meu bem</div></div>
+</div></section>
+
+<!-- 6 música -->
+<style>
+.mus{background:radial-gradient(ellipse at 50% 30%,#a3263b,#5a0f1e 70%,#330812)}
+.mus .tt{color:var(--gold2)}
+.mus .vn{position:absolute;left:12%;top:20%;width:70%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1d1d1d 2px 4px);box-shadow:0 10px 26px #000a,inset 0 0 0 3px #000;display:grid;place-items:center}
+.mus .vn::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent,#ffffff22 10%,transparent 20%,transparent 50%,#ffffff18 60%,transparent 70%)}
+.mus .vn img{width:42%;height:42%;border-radius:50%;object-fit:cover;object-position:60% 40%;border:4px solid #d9b46a}
+.mus.on .vn{animation:spin 3.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mus svg.arm{position:absolute;right:7%;top:14%;width:22%;transform-origin:70% 12%;transform:rotate(-24deg);transition:transform .8s}
+.mus.on svg.arm{transform:rotate(0)}
+.mus .rb{position:absolute;left:8%;right:8%;top:69%;text-align:center;background:linear-gradient(#b3283c,#7a1424);padding:2% 0 3%;border-radius:3px;box-shadow:0 4px 10px #0007}
+.mus .rb b{display:block;font:400 calc(var(--sw)*.085) "Great Vibes",cursive;color:#fff}
+.mus .rb small{font-size:calc(var(--sw)*.045);color:var(--gold2)}
+.mus .bar{position:absolute;left:12%;right:12%;top:84%;display:flex;align-items:center;gap:8px;font-size:calc(var(--sw)*.035)}
+.mus .bar i{flex:1;height:3px;background:#ffffff44;border-radius:2px;position:relative}
+.mus .bar i u{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold2);border-radius:2px}
+.mus .pl{position:absolute;left:50%;top:89%;width:48px;height:48px;margin-left:-24px;border-radius:50%;border:2px solid var(--gold2);background:#0004;font-size:18px;color:var(--gold2)}
+</style>
+<section class="pg" data-s="A nossa música"><div class="sh mus" id="mus">
+  <div class="tt sc">A nossa música</div>
+  <div class="vn"><img src="f03.jpg" alt="Sarah e José"></div>
+  <svg class="arm" viewBox="0 0 40 120"><circle cx="28" cy="12" r="10" fill="#c99a45"/><circle cx="28" cy="12" r="4" fill="#5a3a08"/><path d="M28 12 30 90 18 108" stroke="#e6d3ae" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="10" y="102" width="14" height="10" rx="2" fill="#c99a45" transform="rotate(30 17 107)"/></svg>
+  <div class="rb"><b>As You Are</b><small>The Weeknd</small></div>
+  <div class="bar"><span id="t0">0:00</span><i><u id="pb"></u></i><span>4:01</span></div>
+  <button class="pl" id="play" aria-label="Tocar">▶</button>
+</div></section>
+
+<!-- 7 árvore -->
+<style>
+.tree{background:linear-gradient(#20305e,#3a2a50 55%,#6a3a2a 55.2%,#4a2418)}
+.tree .tt{color:#fff}
+.tree .win{position:absolute;left:12%;right:12%;top:15%;height:42%;border-radius:45% 45% 0 0/30% 30% 0 0;background:linear-gradient(#1a2a5a,#4a6aa0);border:6px solid #e9dcc4;overflow:hidden}
+.tree .cur{position:absolute;top:12%;bottom:42%;width:16%;background:repeating-linear-gradient(90deg,#8e1b2c 0 8px,#a82a38 8px 14px);box-shadow:0 6px 12px #0007}
+.tree .cur.l{left:0;border-radius:0 0 40% 0}.tree .cur.r{right:0;border-radius:0 0 0 40%}
+.tree svg.tr{position:absolute;left:26%;width:48%;bottom:26%}
+.tree .lt{animation:tw 1.4s steps(2) infinite}
+@keyframes tw{50%{opacity:.25}}
+.tree .gf{position:absolute;bottom:8%;width:22%;aspect-ratio:1.1;border:0;padding:0;background:none}
+.tree .gf .bx{position:absolute;left:0;right:0;bottom:0;height:72%;background:var(--c);box-shadow:0 6px 10px #0007}
+.tree .gf .bx::before{content:"";position:absolute;left:44%;width:12%;top:0;bottom:0;background:#f3dca0}
+.tree .gf .ld{position:absolute;left:-6%;right:-6%;bottom:70%;height:22%;background:var(--c);filter:brightness(1.15);transition:transform .6s;box-shadow:0 3px 6px #0006}
+.tree .gf .ld::before{content:"";position:absolute;left:44%;width:12%;top:0;bottom:0;background:#f3dca0}
+.tree .gf .ld::after{content:"🎀";position:absolute;left:50%;top:-80%;transform:translateX(-50%);font-size:calc(var(--sw)*.07)}
+.tree .gf.op .ld{transform:translate(30%,-120%) rotate(35deg)}
+.tree .hint{position:absolute;bottom:2%;left:0;right:0;text-align:center;color:var(--gold2)}
+</style>
+<section class="pg" data-s="A nossa árvore"><div class="sh tree">
+  <div class="tt sc">A nossa árvore</div>
+  <div class="win"></div><div class="cur l"></div><div class="cur r"></div>
+  <svg class="tr" viewBox="0 0 100 120"><polygon points="50,6 46,14 54,14" fill="#ffd23b"/><polygon points="50,10 26,44 74,44" fill="#1f6b3a"/><polygon points="50,28 18,72 82,72" fill="#1a5c32"/><polygon points="50,50 10,100 90,100" fill="#174f2c"/><rect x="44" y="100" width="12" height="14" fill="#5a3a1a"/><g id="lights"></g></svg>
+  <button class="gf" data-z="f02.jpg" data-c="A nossa viagem: sol, piscina e a gente." style="left:8%;--c:#b3283c" aria-label="Abrir presente"><div class="bx"></div><div class="ld"></div></button>
+  <button class="gf" data-z="f08.jpg" data-c="Se eu sei o que é o amor, foi porque você me ensinou." style="left:39%;--c:#2b6aa8;width:24%" aria-label="Abrir presente"><div class="bx"></div><div class="ld"></div></button>
+  <button class="gf" data-z="f09.jpg" data-c="Prontos para mais um rolê." style="right:8%;--c:#e9dcc4" aria-label="Abrir presente"><div class="bx"></div><div class="ld"></div></button>
+  <div class="hint">toque nos presentes</div>
+</div></section>
+
+<!-- 8 bola -->
+<style>
+.orn{background:radial-gradient(ellipse at 50% 30%,#2a3a6a,#141c3a 70%,#0a0f24)}
+.orn .tt{color:#fff}
+.orn .sw{position:absolute;left:50%;top:0;width:66%;margin-left:-33%;transform-origin:50% 0;animation:swing 3.4s ease-in-out infinite;border:0;background:none;padding:0}
+@keyframes swing{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+.orn .str{display:block;width:2px;height:calc(var(--sw)*.32);margin:0 auto;background:#d9b46a}
+.orn .cap{display:block;width:22%;height:calc(var(--sw)*.06);margin:0 auto -2px;background:linear-gradient(90deg,#8a6420,#f3dca0,#8a6420);border-radius:3px 3px 0 0}
+.orn .ball{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid #d9b46a;box-shadow:0 10px 30px #0009}
+.orn .ball img{object-position:40% 45%}
+.orn .ball::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffffff66,transparent 30%)}
+.orn .tx{position:absolute;left:8%;right:8%;bottom:7%;text-align:center}
+.orn .tx b{display:block;font:400 calc(var(--sw)*.08) "Great Vibes",cursive;color:var(--gold2)}
+.orn .tx p{margin:2% 0 0;font-size:calc(var(--sw)*.055);font-style:italic}
+.orn .spk{position:absolute;pointer-events:none;color:var(--gold2);font-size:calc(var(--sw)*.06);animation:spk 1s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+</style>
+<section class="pg" data-s="O nosso Natal"><div class="sh orn" id="orn">
+  <button class="sw" id="ball" aria-label="Bola de Natal"><span class="str"></span><span class="cap"></span><span class="ball"><img class="ph" src="f10.jpg" alt="José beijando a Sarah no rosto"></span></button>
+  <div class="tx"><b>O nosso Natal</b><p>O melhor presente debaixo da árvore sempre vai ser você.</p></div>
+</div></section>
+
+<!-- 9 contrato -->
+<style>
+.ct{background:radial-gradient(ellipse at 50% 45%,#f8ecd0,#e2c99a 80%,#c9a874);color:var(--ink)}
+.ct .in{position:absolute;inset:6% 8%;display:flex;flex-direction:column}
+.ct h3{margin:0;text-align:center;font:400 calc(var(--sw)*.1) "Great Vibes",cursive;color:#7a1a2a}
+.ct p{margin:2% 0;font-size:calc(var(--sw)*.043);line-height:1.35}
+.ct p i{color:#7a1a2a;font-weight:700;font-style:italic}
+.ct .sgs{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:end}
+.ct .sa{font:400 calc(var(--sw)*.09) "Great Vibes",cursive;color:#2a3a7a;border-bottom:1px solid #3a1a12;text-align:center;line-height:1.2}
+.ct canvas{width:100%;height:calc(var(--sw)*.18);border-bottom:1px solid #3a1a12;touch-action:none;background:#ffffff40;border-radius:4px 4px 0 0;display:block}
+.ct small{display:block;text-align:center;font-size:calc(var(--sw)*.035)}
+.ct .cl{border:0;background:none;color:#7a1a2a;text-decoration:underline;font-size:calc(var(--sw)*.035);padding:6px}
+.ct .stp{position:absolute;right:6%;top:44%;border:3px solid #b3122a;color:#b3122a;font:700 calc(var(--sw)*.05) "Cormorant Garamond";padding:2% 4%;transform:rotate(-14deg) scale(1.8);opacity:0;transition:.4s;background:#fff8;border-radius:4px}
+.ct.ok .stp{opacity:1;transform:rotate(-14deg)}
+</style>
+<section class="pg" data-s="As promessas"><div class="sh ct" id="ct"><div class="in">
+  <h3>Contrato de amor</h3>
+  <p>Sarah e José, juntos desde 9 de abril de 2022, combinam o seguinte:</p>
+  <p><i>Cláusula 1ª.</i> Rodízio de japonês não tem limite de peças.</p>
+  <p><i>Cláusula 2ª.</i> Quando o José esquecer alguma coisa, a Sarah lembra, mas pode reclamar.</p>
+  <p><i>Cláusula 3ª.</i> Este contrato se renova sozinho todo dia, para sempre.</p>
+  <div class="sgs"><div><div class="sa">Sarah</div><small>Sarah</small></div><div><canvas id="sig"></canvas><small>José — assine com o dedo <button class="cl" id="clr">limpar</button></small></div></div>
+</div><div class="stp">SELADO ❤</div></div></section>
+
+<!-- 10 bastidores -->
+<style>
+.bs{background:repeating-linear-gradient(45deg,#c9a57a 0 6px,#c19c70 6px 12px)}
+.bs .tt{color:#4a2a12;text-shadow:none;font-size:calc(var(--sw)*.095)}
+.bs .pol{width:54%}
+.bs .pol::before{content:"";position:absolute;top:-8px;left:35%;width:30%;height:18px;background:#f3e6c8cc;transform:rotate(-4deg)}
+.bs .tx{position:absolute;left:8%;right:8%;bottom:4%;text-align:center;color:#3a1a12;font-size:calc(var(--sw)*.05);font-style:italic;background:#fff9;padding:2% 3%;border-radius:4px}
+</style>
+<section class="pg" data-s="Os bastidores"><div class="sh bs">
+  <div class="tt sc">Os nossos bastidores</div>
+  <button class="pol" data-z="f13.jpg" data-c="O dia em que você me pediu em namoro." style="left:6%;top:16%;transform:rotate(-6deg)"><img class="ph" src="f13.jpg" alt="Brincando com luvas de boxe"><span>o grande dia</span></button>
+  <button class="pol" data-z="f14.jpg" data-c="Nossa primeira foto, no nosso primeiro encontro." style="right:5%;top:48%;transform:rotate(5deg)"><img class="ph" src="f14.jpg" alt="Foto tremida dos dois"><span>primeiro encontro</span></button>
+  <div class="tx">Nem toda foto sai perfeita… mas todas são nossas.</div>
+</div></section>
+
+<!-- 11 final -->
+<style>
+.fin{background:linear-gradient(#3a4a8a,#b06a8a 40%,#f2a07a 70%,#f8d29a)}
+.fin .tt{color:#fff}
+.fin .bl{position:absolute;left:28%;width:44%;top:16%;animation:fly 5s ease-in-out infinite}
+@keyframes fly{50%{transform:translateY(-6%)}}
+.fin .bl .fr{position:absolute;left:22%;top:16%;width:56%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid #f3dca0;box-shadow:0 4px 10px #0006}
+.fin .sk{position:absolute;bottom:0;left:0;width:100%}
+.fin .tx{position:absolute;left:6%;right:6%;bottom:9%;text-align:center;color:#fff;text-shadow:0 2px 6px #0007}
+.fin .tx b{display:block;font:400 calc(var(--sw)*.075) "Great Vibes",cursive}
+.fin .tx p{margin:2% 0 4%;font-size:calc(var(--sw)*.05)}
+.fin .tx button{border:2px solid #fff;background:#0003;border-radius:22px;padding:8px 18px;font-size:16px;min-height:44px}
+</style>
+<section class="pg" data-s="A história continua"><div class="sh fin">
+  <div class="tt sc">A história continua…</div>
+  <div class="bl"><svg viewBox="0 0 100 140" width="100%"><path d="M50 2C22 2 4 24 4 50c0 30 30 50 38 66h16c8-16 38-36 38-66C96 24 78 2 50 2z" fill="#b3283c"/><path d="M50 2C38 2 30 26 30 50c0 30 10 50 14 66h12c4-16 14-36 14-66C70 26 62 2 50 2z" fill="#f3e6c8"/><path d="M50 2c-5 0-8 24-8 48 0 30 3 50 4 66h8c1-16 4-36 4-66 0-24-3-48-8-48z" fill="#b3283c"/><path d="M42 116 40 124M58 116 60 124" stroke="#5a3a1a" stroke-width="1.5"/><rect x="38" y="124" width="24" height="14" rx="2" fill="#8a5a2a"/></svg><div class="fr"><img class="ph" src="f15.jpg" alt="José beijando a Sarah no rosto"></div></div>
+  <svg class="sk" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 40V26h14v-6h10v8h12V16h10v12h14v-8h12v10h10V14h12v14h14v-6h12v6h12V18h10v10h14v12z" fill="#5a2a3a"/></svg>
+  <div class="tx"><b>Feliz Natal, mor</b><p>Ainda quero viver muitas páginas com você. ❤</p><button id="home">Voltar ao início</button></div>
+</div></section>
+
+</main>
+<div id="bot"><button id="prev" aria-label="Página anterior">←</button><span id="num"></span><button id="next" aria-label="Próxima página">→</button></div>
+
+<style>
+#lb{position:fixed;inset:0;z-index:20;background:#000d;display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+#lb.on{display:flex}
+#lb p{margin:0;max-width:440px;text-align:center;font:400 26px/1.25 "Great Vibes",cursive;color:#f3dca0;animation:pop .5s ease-out}
+#lb img{max-width:100%;max-height:calc(100% - 110px);border:8px solid #fffdf7;border-radius:3px;box-shadow:0 10px 40px #000;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+#lb button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #fff6;background:#0006;font-size:20px}
+</style>
+<div id="lb"><img alt="Foto ampliada"><p id="lbc"></p><button aria-label="Fechar">✕</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const bk=$('bk'),pgs=[...document.querySelectorAll('.pg')],N=pgs.length;
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(N-1,i));bk.scrollTo({left:i*bk.clientWidth,behavior:'smooth'})};
+function upd(){const W=bk.clientWidth,x=bk.scrollLeft;pgs.forEach((p,i)=>{const o=(i*W-x)/W,a=Math.min(1,Math.abs(o));const s=p.firstElementChild;s.style.transform=`rotateY(${(-o*38).toFixed(2)}deg) scale(${(1-a*.12).toFixed(3)})`;s.style.opacity=(1-a*.55).toFixed(2)});
+ const c=Math.round(x/W);if(c!==cur||!$('num').textContent){cur=c;$('num').textContent=`${c+1} de ${N}`;$('sub').textContent='· '+(pgs[c]?.dataset.s||'');$('prev').disabled=c===0;$('next').disabled=c===N-1}}
+bk.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',()=>{bk.scrollLeft=cur*bk.clientWidth;upd()});
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('home').onclick=()=>go(0);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);if(e.key==='Escape')$('lb').classList.remove('on')});
+upd();
+
+/* lightbox */
+const lb=$('lb');const show=b=>{lb.querySelector('img').src=b.dataset.z;$('lbc').textContent=b.dataset.c||'';lb.classList.add('on')};
+document.querySelectorAll('.pol').forEach(b=>b.onclick=()=>show(b));
+lb.onclick=()=>lb.classList.remove('on');
+
+/* relógio */
+const tk=$('tk');let t='';for(let i=0;i<12;i++){const a=i/12*Math.PI*2;t+=`<line x1="${50+Math.sin(a)*36}" y1="${50-Math.cos(a)*36}" x2="${50+Math.sin(a)*(i%3?39:41)}" y2="${50-Math.cos(a)*(i%3?39:41)}" stroke="#3a2208" stroke-width="${i%3?1:2}"/>`}tk.innerHTML=t;
+const start=new Date(2022,3,9,0,0,0);
+const rot=(id,deg)=>$(id).setAttribute('transform',`rotate(${deg} 50 50)`);
+function tick(){const n=new Date();let d=Math.floor((n-start)/1000);$('cd').textContent=Math.floor(d/86400).toLocaleString('pt-BR');d%=86400;$('ch').textContent=Math.floor(d/3600);d%=3600;$('cm').textContent=Math.floor(d/60);$('cs').textContent=d%60;
+ rot('hh',(n.getHours()%12+n.getMinutes()/60)*30);rot('mm',n.getMinutes()*6);rot('ss',n.getSeconds()*6)}
+tick();setInterval(tick,1000);
+
+/* medalhão */
+const med=$('med'),moon=$('moon');let dy=0,y0=null,moved=false;
+const openMed=()=>{med.classList.add('op');moon.classList.add('done');moon.style.setProperty('--pull','0px')};
+med.addEventListener('pointerdown',e=>{y0=e.clientY;moved=false;med.setPointerCapture(e.pointerId)});
+med.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,Math.min(90,e.clientY-y0));if(dy>4)moved=true;moon.style.setProperty('--pull',dy+'px')});
+const rel=()=>{if(y0===null)return;y0=null;if(dy>40||!moved)openMed();else moon.style.setProperty('--pull','0px');dy=0};
+med.addEventListener('pointerup',rel);med.addEventListener('pointercancel',rel);
+moon.querySelector('.ch').style.transition=med.style.transition='top .3s,height .3s';
+
+/* carta */
+$('seal').onclick=()=>$('ltr').classList.add('op');
+
+/* música */
+const mus=$('mus');let playing=false,pos=0,last=0;
+$('play').onclick=()=>{playing=!playing;mus.classList.toggle('on',playing);$('play').textContent=playing?'❚❚':'▶';last=performance.now()};
+(function prog(now){if(playing){pos=(pos+(now-last)/1000)%241;last=now;$('pb').style.width=(pos/241*100)+'%';$('t0').textContent=Math.floor(pos/60)+':'+String(Math.floor(pos%60)).padStart(2,'0')}requestAnimationFrame(prog)})(0);
+
+/* árvore */
+const L=['#ff3b3b','#ffd23b','#7affb0','#7ad0ff','#fff'];let lg='';for(let i=0;i<22;i++){const y=18+i*3.7,w=(y-8)*.78;const x=50+((i*37)%17/17-.5)*w;lg+=`<circle class="lt" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8" fill="${L[i%5]}" style="animation-delay:${(i%4)*.35}s"/>`}$('lights').innerHTML=lg;
+document.querySelectorAll('.gf').forEach(g=>g.onclick=()=>{g.classList.add('op');setTimeout(()=>show(g),450)});
+
+/* bola */
+$('ball').onclick=e=>{const o=$('orn'),r=o.getBoundingClientRect();for(let i=0;i<10;i++){const s=document.createElement('span');s.className='spk';s.textContent=i%2?'✦':'❤';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';const a=Math.random()*6.28,d=40+Math.random()*60;s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');o.appendChild(s);setTimeout(()=>s.remove(),1000)}};
+
+/* assinatura */
+const cv=$('sig'),cx=cv.getContext('2d');let drawing=false,len=0;
+const fitC=()=>{const r=cv.getBoundingClientRect();cv.width=r.width*2;cv.height=r.height*2;cx.scale(2,2);cx.lineWidth=2.2;cx.lineCap='round';cx.strokeStyle='#1a2a6a'};
+const P=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+let fitted=false;
+cv.addEventListener('pointerdown',e=>{if(!fitted){fitC();fitted=true}drawing=true;cv.setPointerCapture(e.pointerId);const[x,y]=P(e);cx.beginPath();cx.moveTo(x,y)});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=P(e);cx.lineTo(x,y);cx.stroke();len++;if(len>25)$('ct').classList.add('ok')});
+const up=()=>drawing=false;cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+$('clr').onclick=()=>{fitC();fitted=true;len=0;$('ct').classList.remove('ok')};
+
+/* neve */
+const sn=$('sn'),sx=sn.getContext('2d');let fl=[];
+const rs=()=>{sn.width=innerWidth;sn.height=innerHeight;fl=Array.from({length:Math.round(innerWidth/9)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.6+Math.random()*1.8,v:.3+Math.random()*.7,w:Math.random()*6}))};
+rs();addEventListener('resize',rs);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function snow(){sx.clearRect(0,0,sn.width,sn.height);sx.fillStyle='#ffffffc0';for(const f of fl){if(!still){f.y+=f.v;f.w+=.01;f.x+=Math.sin(f.w)*.3;if(f.y>sn.height){f.y=-4;f.x=Math.random()*sn.width}}sx.beginPath();sx.arc(f.x,f.y,f.r,0,7);sx.fill()}requestAnimationFrame(snow)})();
+}
+</script>
+</body>
+</html>
